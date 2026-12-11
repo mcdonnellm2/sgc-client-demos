@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://mcdonnellm2.github.io/sgc-client-demos/NestProperties/sitemap.xml
