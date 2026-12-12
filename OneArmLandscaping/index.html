@@ -32,10 +32,10 @@ nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
-#stage{position:absolute;inset:0;width:100%;height:100%}
+#stage{position:absolute;inset:0;width:100%;height:100%}.nogl #stage{display:none}.nogl{background:radial-gradient(circle at 78% 40%,color-mix(in srgb,var(--a) 35%,transparent),transparent 45%)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg) 96%),radial-gradient(ellipse at 20% 80%,color-mix(in srgb,var(--bg) 80%,transparent),transparent 60%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding-bottom:72px}
-.hero h1{font-size:clamp(44px,8vw,96px);max-width:13ch;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero .wrap{width:100%}.hero .wrap>*{max-width:620px}.hero h1{font-size:clamp(42px,6.4vw,84px);max-width:12ch;text-shadow:0 4px 40px rgba(0,0,0,.5)}
 .hero p.sub{max-width:52ch;color:#dfe5df;font-size:19px;margin:22px 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin-top:34px;color:var(--mut);font-size:14px}
@@ -90,7 +90,7 @@ footer .wrap{padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:space
 <div class="cta"><a class="btn" href="#quote">Get my free quote →</a><a class="btn ghost" href="#quote">Message us</a></div>
 <ul class="trust"><li>5.0 star rating</li><li>7 years in business</li><li>Columbia and the Midlands</li><li>Free estimates</li></ul>
 </div>
-<span class="skip">Scroll ↓</span>
+<span class="skip">Scroll ↓</span><span id="gls" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">3d loading</span>
 </header>
 <main>
 <section id="services" class="wrap"><p class="eyebrow">What we do</p><h2>Everything outside, handled.</h2><div class="svcs"><article class="svc reveal"><span class="n">01</span><h3>Mowing and maintenance</h3><p>Weekly or biweekly cuts, edging and blowing so the yard stays sharp.</p></article><article class="svc reveal"><span class="n">02</span><h3>Sprinkler systems</h3><p>New installs, repairs, spring startup and winterizing.</p></article><article class="svc reveal"><span class="n">03</span><h3>Sod and seeding</h3><p>Fresh sod laid right so it roots fast and stays green.</p></article><article class="svc reveal"><span class="n">04</span><h3>Yard cleanups</h3><p>Leaves, limbs and yard waste hauled off in one visit.</p></article><article class="svc reveal"><span class="n">05</span><h3>Pine straw and mulch</h3><p>Beds refreshed and tidied for instant curb appeal.</p></article><article class="svc reveal"><span class="n">06</span><h3>Trimming and pressure washing</h3><p>Shrubs and small trees shaped, walks and drives washed.</p></article></div></section>
@@ -115,7 +115,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 </script>
 <script type="module">
-import * as T from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const gls=document.getElementById('gls');let T;
+try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){try{T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}catch(e2){gls.textContent='3d fail: load';throw e2}}
+try{
 const MODEL='tree',A=new T.Color('#7cc243'),A2=new T.Color('#1f4d1a');
 const cv=document.getElementById('stage');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -170,7 +172,8 @@ function loop(now){const t=now-t0;
   m.scale.copy(sc[i]).multiplyScalar(Math.max(.001,k))});
  G.rotation.y=(red?0:t*.00012)+.5+sy*.8;G.position.y=-sy*1.5;
  R.render(S,cam);if(sy<1)requestAnimationFrame(loop);else setTimeout(()=>requestAnimationFrame(loop),200)}
-requestAnimationFrame(loop);
+requestAnimationFrame(loop);gls.textContent='3d ok';
+}catch(e){gls.textContent='3d fail: '+e.message;document.querySelector('.hero').classList.add('nogl')}
 </script>
 </body>
 </html>
