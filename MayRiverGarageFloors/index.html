@@ -352,6 +352,23 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
   </div>
 </section>
 
+<section class="sec sand" id="compare" aria-labelledby="h-ba">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="rv" id="h-ba">From tired slab to finished floor</h2>
+      <p class="lead rv" style="--d:1">Oil stains, cracks and tire marks are normal. Drag across to see what one day of work does.</p>
+    </div>
+    <div class="ba rv" id="ba">
+      <canvas class="before" id="cvBefore" aria-hidden="true"></canvas>
+      <canvas class="after" id="cvAfter" aria-hidden="true"></canvas>
+      <div class="handle" id="baHandle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6A64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+      <span class="tag t-b">Before</span><span class="tag t-a">After</span>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare the floor before and after coating">
+    </div>
+    <p class="note">Illustration. Robin's own before and after photos go here.</p>
+  </div>
+</section>
+
 <section class="sec" id="floors" aria-labelledby="h-floors" style="padding-bottom:clamp(60px,8vw,110px)">
   <div class="wrap intro">
     <h2 class="rv" id="h-floors">Floors that make you leave the door open</h2>
@@ -417,24 +434,7 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
   </div>
 </section>
 
-<section class="sec sand" aria-labelledby="h-ba">
-  <div class="wrap">
-    <div class="intro">
-      <h2 class="rv" id="h-ba">From tired slab to finished floor</h2>
-      <p class="lead rv" style="--d:1">Oil stains, cracks and tire marks are normal. Drag across to see what one day of work does.</p>
-    </div>
-    <div class="ba rv" id="ba">
-      <canvas class="before" id="cvBefore" aria-hidden="true"></canvas>
-      <canvas class="after" id="cvAfter" aria-hidden="true"></canvas>
-      <div class="handle" id="baHandle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6A64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-      <span class="tag t-b">Before</span><span class="tag t-a">After</span>
-      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare the floor before and after coating">
-    </div>
-    <p class="note">Illustration. Robin's own before and after photos go here.</p>
-  </div>
-</section>
-
-<section class="sec" id="process" aria-labelledby="h-proc">
+<section class="sec sand" id="process" aria-labelledby="h-proc">
   <div class="wrap">
     <div class="intro">
       <h2 class="rv" id="h-proc">Three texts and one day</h2>
@@ -448,7 +448,7 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
   </div>
 </section>
 
-<section class="sec sand" aria-labelledby="h-golf">
+<section class="sec" aria-labelledby="h-golf">
   <div class="wrap feat">
     <div class="pic rv"><img src="/demo-sites/may-river/img/golf-cart.jpg" alt="Golf cart parked on green grass" loading="lazy" data-par=".1"></div>
     <div>
@@ -705,7 +705,13 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
     var layers=[],base=[],y=0;
     for(var i=0;i<5;i++){var sm=i===0?side:(i===4?tops[4]:new T.MeshStandardMaterial({color:i===3?0xa49d90:(i===2?0xb1aa9e:0xa3a39e),roughness:.7}));var m=new T.Mesh(new T.BoxGeometry(W,H[i],D),[sm,sm,tops[i],sm,sm,sm]);base.push(y+H[i]/2);y+=H[i];m.position.y=base[i];group.add(m);layers.push(m);}
     var t0=performance.now(),e=0,mx=0,my=0,visible=true,raf=0,ready=false;
-    heroSetBlend=function(i){tops[3].map=getFlake(i);tops[3].needsUpdate=true;};
+    var NC=stage.clientWidth<640?150:280,cr=rng(77),shp=new T.Shape();(function(){for(var k=0;k<6;k++){var a=k/6*6.283+(cr()-.5)*.7,rr=.55+cr()*.45;if(k)shp.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.85);else shp.moveTo(Math.cos(a)*rr,Math.sin(a)*rr*.85);}})();
+    var chipMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.42,metalness:.05,side:T.DoubleSide}),chips=new T.InstancedMesh(new T.ShapeGeometry(shp),chipMat,NC);chips.frustumCulled=false;group.add(chips);
+    var CD=[],dm=new T.Object3D(),col=new T.Color();
+    for(var c=0;c<NC;c++){var ang=cr()*6.283,rad=2.2+Math.pow(cr(),.7)*2.5;CD.push({hx:(cr()-.5)*W*.92,hz:(cr()-.5)*D*.92,cx:Math.cos(ang)*rad,cz:Math.sin(ang)*rad*.78,cy:.5+cr()*3.3,arc:.9+cr()*1.8,d:cr()*.38,sz:.05+Math.pow(cr(),2)*.11,ax:cr()*6.283,ay:cr()*6.283,sp:5+cr()*9,ph:cr()*6.283});}
+    function paintChips(bi){var r2=rng(300+bi);for(var c=0;c<NC;c++){col.setStyle(pick(BLENDS[bi].chips,r2)).convertSRGBToLinear();chips.setColorAt(c,col);}chips.instanceColor.needsUpdate=true;}
+    paintChips(0);
+    heroSetBlend=function(i){tops[3].map=getFlake(i);tops[3].needsUpdate=true;paintChips(i);};
     function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;var n=w/h<1.05;cam.fov=n?40:30;cam.position.set(n?7.6:8.6,n?8.2:7.4,n?10.8:9.8);cam.lookAt(0,.75,0);cam.updateProjectionMatrix();}
     resize();addEventListener('resize',resize);
     stage.addEventListener('pointermove',function(ev){var b=stage.getBoundingClientRect();mx=(ev.clientX-b.left)/b.width-.5;my=(ev.clientY-b.top)/b.height-.5;});
@@ -716,6 +722,12 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
       if(!ready&&t>2.4){ready=true;document.body.classList.add('loaded');}
       var sp=Math.min(1,Math.max(0,scrollY/(stage.offsetHeight*.9)));var target=(ready||reduce)?(1-sp):0;e+=(target-e)*(reduce?1:.035);var ee=eio(Math.min(1,Math.max(0,e)));
       for(var j=0;j<5;j++){layers[j].position.y=base[j]+ee*j*.72+(layers[j].userData.drop||0);layers[j].visible=layers[j].userData.op>0;}
+      var fy=layers[3].position.y+H[3]/2+.01;
+      for(var c=0;c<NC;c++){var d=CD[c],q=Math.min(1,Math.max(0,(ee-d.d)/.62)),qe=eo(q),fl=reduce?0:Math.sin(t*.9+d.ph)*.09*qe;
+        dm.position.set(d.hx+(d.cx-d.hx)*qe,fy+(d.cy)*qe+Math.sin(q*Math.PI)*d.arc+fl,d.hz+(d.cz-d.hz)*qe);
+        dm.rotation.set(-Math.PI/2+d.ax*q+q*d.sp*.35,d.ay*q+(reduce?0:t*.5*qe),q*d.sp);
+        var k=d.sz*Math.min(1,q*7);dm.scale.set(k,k,k);dm.updateMatrix();chips.setMatrixAt(c,dm.matrix);}
+      chips.instanceMatrix.needsUpdate=true;
       var sway=reduce?0:Math.sin(t*.22)*.08;group.rotation.y+=((-.52+sway+mx*.25)-group.rotation.y)*.04;group.rotation.x+=((my*.08)-group.rotation.x)*.04;
       renderer.render(scene,cam);
       raf=requestAnimationFrame(loop);}
