@@ -686,7 +686,7 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close();});
   form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;say(q,'me');inp.value='';setTimeout(function(){var f=match(q);if(f)answer(f);else{say("I don't have that one here, but Robin will. Text or call and she'll get right back to you.");opts(contact());}},280);});})();
 
-/* hero: calm 3D floor, layers settle together once, then drift apart to show the system */
+/* hero: 3D floor, layers settle, then burst apart with flake chips to show the system */
 (function(){var stage=document.getElementById('stage'),cv=document.getElementById('hero3d');
   var concreteCv,groundCv,flakeTex=[];
   function textures(){concreteCv=paintConcrete(mk(512,512),{seed:3,stainCount:6,cracks:5});groundCv=paintConcrete(mk(512,512),{seed:4,base:'#b0b0ab',stains:false});}
@@ -729,7 +729,7 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
     function loop(now){raf=0;if(!visible)return;var t=(now-t0)/1000;
       for(var i=0;i<5;i++){var p=reduce?1:Math.min(1,Math.max(0,(t-.15-i*.32)/1.1));layers[i].userData.drop=(1-eo(p))*(4+i*.9);layers[i].userData.op=p;}
       if(!ready&&t>2.4){ready=true;document.body.classList.add('loaded');}
-      var sp=Math.min(1,Math.max(0,scrollY/(stage.offsetHeight*.9)));var target=(ready||reduce)?(1-sp):0;e+=(target-e)*(reduce?1:.035);var ee=eio(Math.min(1,Math.max(0,e)));
+      var sp=Math.min(1,Math.max(0,-stage.getBoundingClientRect().top/(stage.offsetHeight*.9)));var target=(ready||reduce)?(1-sp):0;e+=(target-e)*(reduce?1:.035);var ee=eio(Math.min(1,Math.max(0,e)));
       for(var j=0;j<5;j++){layers[j].position.y=base[j]+ee*j*.72+(layers[j].userData.drop||0);layers[j].visible=layers[j].userData.op>0;}
       var fy=layers[3].position.y+H[3]/2+.01;
       for(var c=0;c<NC;c++){var d=CD[c],q=Math.min(1,Math.max(0,(ee-d.d)/.62)),qe=eo(q),fl=reduce?0:Math.sin(t*.9+d.ph)*.09*qe;
