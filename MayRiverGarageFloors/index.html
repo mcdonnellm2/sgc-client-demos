@@ -110,14 +110,12 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
 .hero-r{position:relative;background:var(--sand);overflow:hidden;min-height:520px}
 .hero-r .wall{position:absolute;inset:0 0 42% 0;background:linear-gradient(#F6F1E8,#EBE2D3)}
 #hero3d{position:absolute;inset:0;width:100%;height:100%}
-.lbls{position:absolute;inset:0;pointer-events:none}
-.lbl{position:absolute;left:0;top:0;font-size:14px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px;opacity:0;will-change:transform,opacity;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 12px 5px 0;border-radius:999px}
-.lbl::before{content:"";width:26px;height:2px;background:var(--teal)}
+.legend{position:absolute;right:26px;top:26px;list-style:none;display:grid;gap:8px;z-index:2;pointer-events:none}.legend li{justify-self:end;background:rgba(255,255,255,.94);border-radius:999px;padding:7px 15px 7px 11px;font-size:14px;font-weight:700;display:flex;gap:9px;align-items:center;opacity:0;transform:translateX(14px);transition:opacity .6s ease,transform .9s var(--ease);transition-delay:calc(var(--i) * 110ms)}.legend li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.loaded .legend li{opacity:1;transform:none}
 .hero-note{position:absolute;left:28px;bottom:28px;right:28px;max-width:360px;background:rgba(255,255,255,.94);border-radius:18px;padding:18px 22px;font-size:15px;color:var(--ink2);opacity:0;transform:translateY(12px);transition:opacity .6s ease 2.8s,transform .8s var(--ease) 2.8s}
 .hero-note b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
 .loaded .hero-note{opacity:1;transform:none}
 .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;perspective:1300px}
-.no3d .fallback{display:flex}.no3d #hero3d,.no3d .lbls{display:none}
+.no3d .fallback{display:flex}.no3d #hero3d{display:none}
 .fb-stack{position:relative;width:min(72%,460px);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-30deg)}
 .fb-stack div{position:absolute;inset:0;background-size:cover;border-radius:4px;transition:transform 1.4s var(--ease);transform:translateZ(calc(var(--n) * 5px));box-shadow:0 20px 40px rgba(0,0,0,.08)}
 .fb-stack.open div{transform:translateZ(calc(var(--n) * 54px))}
@@ -126,7 +124,7 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
   .hero{grid-template-columns:1fr;min-height:auto}
   .hero-l{padding-top:34px;padding-bottom:34px}
   .hero-r{height:58svh;min-height:380px}
-  .lbl{font-size:12px}.lbl::before{width:14px}
+  .legend{top:14px;right:14px;gap:6px}.legend li{font-size:12px;padding:5px 11px 5px 8px}
   .hero-note{display:none}
 }
 
@@ -348,7 +346,7 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
   <div class="hero-r rv" id="stage">
     <div class="wall"></div>
     <canvas id="hero3d" role="img" aria-label="A May River floor shown as layers settling together: concrete slab, diamond ground surface, epoxy base coat, color flake and clear topcoat"></canvas>
-    <div class="lbls" id="lbls" aria-hidden="true"></div>
+    <ol class="legend" aria-hidden="true"><li style="--c:#e9fbf8;--i:0">UV stable clear topcoat</li><li style="--c:#8c8f93;--i:1">Full color flake</li><li style="--c:#bdb6aa;--i:2">Epoxy base coat</li><li style="--c:#b0b0ab;--i:3">Diamond ground and repaired</li><li style="--c:#7d7e7a;--i:4">Your concrete slab</li></ol>
     <div class="fallback" aria-hidden="true"><div class="fb-stack" id="fbStack"></div></div>
     <div class="hero-note"><b>Five layers, one day</b>Ground, repaired, sealed, flaked and clear coated. Tap a color on the left to change the flake.</div>
   </div>
@@ -600,7 +598,7 @@ function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;ret
 
 /* hero swatches */
 var heroSetBlend=null,sel=document.getElementById('colorSel');
-(function(){var w=document.getElementById('heroSw');BLENDS.slice(0,5).forEach(function(b,i){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',i===0?'true':'false');var c=mk(124,124);paintFlake(c,b,{seed:3+i,scale:1.1,sheen:false});bt.appendChild(c);bt.appendChild(document.createTextNode(b.name.split(' ')[0]));bt.addEventListener('click',function(){w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});bt.setAttribute('aria-pressed','true');if(heroSetBlend)heroSetBlend(i);sel.value=b.name;});w.appendChild(bt);});})();
+(function(){var w=document.getElementById('heroSw');BLENDS.slice(0,5).forEach(function(b,i){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',i===0?'true':'false');var c=mk(124,124);paintFlake(c,b,{seed:3+i,scale:1.1,sheen:false});bt.appendChild(c);bt.appendChild(document.createTextNode(['Harbour','Oyster','Sand','Marsh','Moss'][i]));bt.addEventListener('click',function(){w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});bt.setAttribute('aria-pressed','true');if(heroSetBlend)heroSetBlend(i);sel.value=b.name;});w.appendChild(bt);});})();
 
 /* finishes accordion */
 (function(){var wrap=document.getElementById('acc');BLENDS.forEach(function(b,i){var o=document.createElement('option');o.value=b.name;o.textContent=b.name;sel.appendChild(o);
@@ -684,8 +682,7 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
   form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;say(q,'me');inp.value='';setTimeout(function(){var f=match(q);if(f)answer(f);else{say("I don't have that one here, but Robin will. Text or call and she'll get right back to you.");opts(contact());}},280);});})();
 
 /* hero: calm 3D floor, layers settle together once, then drift apart to show the system */
-(function(){var stage=document.getElementById('stage'),cv=document.getElementById('hero3d'),lbWrap=document.getElementById('lbls');
-  var NAMES=['Your concrete slab','Diamond ground and repaired','Epoxy base coat','Full color flake','UV stable clear topcoat'];
+(function(){var stage=document.getElementById('stage'),cv=document.getElementById('hero3d');
   var concreteCv,groundCv,flakeTex=[];
   function textures(){concreteCv=paintConcrete(mk(512,512),{seed:3,stainCount:6,cracks:5});groundCv=paintConcrete(mk(512,512),{seed:4,base:'#b0b0ab',stains:false});}
   function fallback(){if(stage.classList.contains('no3d'))return;stage.classList.add('no3d');textures();var st=document.getElementById('fbStack'),src=[concreteCv,groundCv,null,paintFlake(mk(600,400),BLENDS[0],{seed:8,sheen:false}),null];
@@ -707,8 +704,7 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
     var tops=[new T.MeshStandardMaterial({map:tex(concreteCv),roughness:.95}),new T.MeshStandardMaterial({map:tex(groundCv),roughness:.85}),new T.MeshStandardMaterial({color:0xbdb6aa,roughness:.45}),new T.MeshStandardMaterial({map:getFlake(0),roughness:.45}),new T.MeshPhysicalMaterial({color:0xe9fbf8,roughness:.03,clearcoat:1,clearcoatRoughness:.03,transparent:true,opacity:.2,depthWrite:false})];
     var layers=[],base=[],y=0;
     for(var i=0;i<5;i++){var sm=i===0?side:(i===4?tops[4]:new T.MeshStandardMaterial({color:i===3?0xa49d90:(i===2?0xb1aa9e:0xa3a39e),roughness:.7}));var m=new T.Mesh(new T.BoxGeometry(W,H[i],D),[sm,sm,tops[i],sm,sm,sm]);base.push(y+H[i]/2);y+=H[i];m.position.y=base[i];group.add(m);layers.push(m);}
-    var lbl=NAMES.map(function(n){var d=document.createElement('div');d.className='lbl';d.textContent=n;lbWrap.appendChild(d);return d;});
-    var t0=performance.now(),e=0,mx=0,my=0,visible=true,raf=0,v=new T.Vector3(),ready=false;
+    var t0=performance.now(),e=0,mx=0,my=0,visible=true,raf=0,ready=false;
     heroSetBlend=function(i){tops[3].map=getFlake(i);tops[3].needsUpdate=true;};
     function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;var n=w/h<1.05;cam.fov=n?40:30;cam.position.set(n?7.6:8.6,n?8.2:7.4,n?10.8:9.8);cam.lookAt(0,.75,0);cam.updateProjectionMatrix();}
     resize();addEventListener('resize',resize);
@@ -722,8 +718,6 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
       for(var j=0;j<5;j++){layers[j].position.y=base[j]+ee*j*.72+(layers[j].userData.drop||0);layers[j].visible=layers[j].userData.op>0;}
       var sway=reduce?0:Math.sin(t*.22)*.08;group.rotation.y+=((-.52+sway+mx*.25)-group.rotation.y)*.04;group.rotation.x+=((my*.08)-group.rotation.x)*.04;
       renderer.render(scene,cam);
-      var w=stage.clientWidth,h=stage.clientHeight;
-      for(var k=0;k<5;k++){layers[k].localToWorld(v.set(W/2,0,D/2));v.project(cam);var x=(v.x*.5+.5)*w+10,yv=(-v.y*.5+.5)*h,lw=lbl[k].offsetWidth||170;if(x+lw>w-8)x=w-lw-8;lbl[k].style.transform='translate('+x.toFixed(1)+'px,'+(yv-11).toFixed(1)+'px)';lbl[k].style.opacity=Math.max(0,Math.min(1,(ee-.5)/.3)).toFixed(2);}
       raf=requestAnimationFrame(loop);}
     raf=requestAnimationFrame(loop);}
 })();
