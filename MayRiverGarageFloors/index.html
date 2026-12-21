@@ -686,7 +686,7 @@ document.getElementById('qf').addEventListener('submit',function(e){e.preventDef
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close();});
   form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;say(q,'me');inp.value='';setTimeout(function(){var f=match(q);if(f)answer(f);else{say("I don't have that one here, but Robin will. Text or call and she'll get right back to you.");opts(contact());}},280);});})();
 
-/* hero: 3D floor, layers settle, then burst apart with flake chips to show the system */
+/* hero: 3D floor, layers settle, then burst apart with flake chips (blue and gray theme) */
 (function(){var stage=document.getElementById('stage'),cv=document.getElementById('hero3d');
   var concreteCv,groundCv,flakeTex=[];
   function textures(){concreteCv=paintConcrete(mk(512,512),{seed:3,stainCount:6,cracks:5});groundCv=paintConcrete(mk(512,512),{seed:4,base:'#b0b0ab',stains:false});}
